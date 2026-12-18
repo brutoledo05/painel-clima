@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #1a1d21;
+  color: #f1f1f1;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 { text-align: center; }
+
+.busca {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.busca input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #3a3f45;
+  border-radius: 8px;
+  background: #24282d;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.busca button {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background: #4f9cf9;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.busca button:hover { background: #3a86e6; }
+
+.card {
+  background: #24282d;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.card h2 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 500; }
+.card-emoji { font-size: 4rem; }
+.card-temp { margin: 0; font-size: 3rem; font-weight: 700; }
+.card-desc { margin: 0.25rem 0 1rem; color: #aab; }
+
+.card-detalhes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
