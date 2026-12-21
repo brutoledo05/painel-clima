@@ -24,6 +24,18 @@
     <section id="famosas" class="grade"></section>
   </main>
 
+  <dialog id="modal-grafico" class="modal">
+    <div class="modal-topo">
+      <h3 id="grafico-titulo"></h3>
+      <button type="button" id="grafico-fechar" aria-label="Fechar">✕</button>
+    </div>
+    <p id="grafico-status" class="mensagem info"></p>
+    <div class="grafico-area">
+      <canvas id="grafico-canvas"></canvas>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

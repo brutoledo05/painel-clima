@@ -21,3 +21,18 @@ export async function buscarClimaAtual(latitude, longitude) {
   const dados = await resposta.json();
   return dados.current;
 }
+
+export async function buscarHistorico(latitude, longitude, dias = 14) {
+  const params = new URLSearchParams({
+    latitude,
+    longitude,
+    daily: "temperature_2m_max,temperature_2m_min",
+    past_days: dias,
+    forecast_days: 1, // só hoje, sem previsão futura
+    timezone: "auto",
+  });
+  const resposta = await fetch(`${FORECAST_URL}?${params}`);
+  if (!resposta.ok) throw new Error("Falha ao buscar histórico");
+  const dados = await resposta.json();
+  return dados.daily; // { time: [...], temperature_2m_max: [...], temperature_2m_min: [...] }
+}

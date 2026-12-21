@@ -126,3 +126,31 @@ h1 { text-align: center; }
 }
 .opcoes button:hover { border-color: #4f9cf9; background: #2b3036; }
 .opcoes button span { color: #aab; font-size: 0.9rem; }
+
+/* ---- Etapa 6: modal com gráfico ---- */
+.card { cursor: pointer; transition: transform 0.15s; }
+.card:hover { transform: translateY(-3px); }
+
+.modal {
+  width: min(680px, 94vw);
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid #3a3f45;
+  border-radius: 12px;
+  background: #1a1d21;
+  color: #f1f1f1;
+}
+.modal::backdrop { background: rgba(0, 0, 0, 0.65); }
+
+.modal-topo { display: flex; justify-content: space-between; align-items: center; }
+.modal-topo h3 { margin: 0; font-size: 1.1rem; }
+.modal-topo button {
+  background: none;
+  border: none;
+  color: #aab;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.grafico-area { position: relative; height: 320px; margin-top: 1rem; }
+.grafico-area[hidden], .modal .mensagem[hidden] { display: none; }
+.modal .mensagem { margin-top: 1rem; }

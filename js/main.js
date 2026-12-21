@@ -1,3 +1,4 @@
+import { abrirGrafico } from "./grafico.js";
 import { buscarCidades, buscarClimaAtual } from "./api.js";
 import { CIDADES_FAMOSAS } from "./cidades.js";
 import { listarFavoritos, ehFavorita, alternarFavorito, idCidade } from "./favoritos.js";
@@ -79,6 +80,11 @@ function criarCard(cidade, clima) {
     // atualiza também as outras seções para a estrela ficar coerente
     renderizarFamosas();
     if (resultado.dataset.cidade) atualizarEstrelaDoResultado();
+  });
+
+  card.addEventListener("click", (e) => {
+    if (e.target.closest(".btn-favorito")) return; // a estrela não abre o gráfico
+    abrirGrafico(cidade);
   });
 
   return card;
