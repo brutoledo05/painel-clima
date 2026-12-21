@@ -63,3 +63,15 @@ h1 { text-align: center; }
   justify-content: center;
   gap: 1.5rem;
 }
+
+.mensagem {
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin: 0;
+}
+.mensagem.info  { background: #24282d; color: #aab; }
+.mensagem.aviso { background: #3d3520; color: #f5d77a; }
+.mensagem.erro  { background: #3d2024; color: #f5848f; }
+
+.busca button:disabled { opacity: 0.6; cursor: not-allowed; }

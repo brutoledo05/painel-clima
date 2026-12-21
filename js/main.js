@@ -51,13 +51,46 @@ function mostrarCard(cidade, clima) {
   `;
 }
 
-form.addEventListener("submit", async (evento) => {
-  evento.preventDefault(); // impede a página de recarregar
-  const nome = campo.value.trim();
-  if (!nome) return;
+const botao = document.getElementById("botao-buscar");
 
-  const cidades = await buscarCidades(nome);
-  const cidade = cidades[0];
-  const clima = await buscarClimaAtual(cidade.latitude, cidade.longitude);
-  mostrarCard(cidade, clima);
+function mostrarMensagem(texto, tipo = "info") {
+  resultado.innerHTML = `<p class="mensagem ${tipo}">${texto}</p>`;
+}
+
+form.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const nome = campo.value.trim();
+
+  // 1. Campo vazio
+  if (!nome) {
+    mostrarMensagem("Digite o nome de uma cidade.", "aviso");
+    return;
+  }
+
+  // 2. Carregando
+  botao.disabled = true;
+  botao.textContent = "Buscando...";
+  mostrarMensagem("⏳ Buscando...", "info");
+
+  try {
+    const cidades = await buscarCidades(nome);
+
+    // 3. Cidade não encontrada
+    if (cidades.length === 0) {
+      mostrarMensagem(`Nenhuma cidade encontrada para "${nome}".`, "aviso");
+      return;
+    }
+
+    const cidade = cidades[0];
+    const clima = await buscarClimaAtual(cidade.latitude, cidade.longitude);
+    mostrarCard(cidade, clima);
+  } catch (erro) {
+    // 4. Erro de rede ou da API
+    console.error(erro);
+    mostrarMensagem("Não foi possível carregar os dados. Verifique sua conexão e tente novamente.", "erro");
+  } finally {
+    // roda sempre, com sucesso ou erro
+    botao.disabled = false;
+    botao.textContent = "Buscar";
+  }
 });
