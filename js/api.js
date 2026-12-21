@@ -2,7 +2,7 @@ const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 
 export async function buscarCidades(nome) {
-  const url = `${GEO_URL}?name=${encodeURIComponent(nome)}&count=5&language=pt`;
+  const url = `${GEO_URL}?name=${encodeURIComponent(nome)}&count=10&language=pt`;
   const resposta = await fetch(url);
   if (!resposta.ok) throw new Error("Falha ao buscar cidade");
   const dados = await resposta.json();

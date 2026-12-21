@@ -105,3 +105,24 @@ h1 { text-align: center; }
   color: #f5d77a;
 }
 .btn-favorito:hover { transform: scale(1.2); }
+
+/* ---- Etapa 5.1: opções quando o nome é ambíguo ---- */
+#resultado:has(.opcoes) { max-width: 480px; }
+
+.opcoes-titulo { margin: 0 0 0.75rem; text-align: center; color: #aab; }
+
+.opcoes { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+
+.opcoes button {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: 1px solid #3a3f45;
+  border-radius: 8px;
+  background: #24282d;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.opcoes button:hover { border-color: #4f9cf9; background: #2b3036; }
+.opcoes button span { color: #aab; font-size: 0.9rem; }

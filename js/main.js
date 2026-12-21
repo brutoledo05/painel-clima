@@ -128,6 +128,54 @@ function atualizarEstrelaDoResultado() {
   if (ultimaBusca) mostrarResultadoBusca(ultimaBusca.cidade, ultimaBusca.clima);
 }
 
+// Carrega o clima de uma cidade já escolhida e mostra o card
+async function exibirCidade(cidade) {
+  mostrarMensagem("⏳ Buscando...", "info");
+  try {
+    const clima = await buscarClimaAtual(cidade.latitude, cidade.longitude);
+    mostrarResultadoBusca(cidade, clima);
+  } catch (erro) {
+    console.error(erro);
+    mostrarMensagem("Não foi possível carregar os dados. Verifique sua conexão e tente novamente.", "erro");
+  }
+}
+
+// Lista de opções quando o nome é ambíguo
+function mostrarOpcoes(nome, cidades) {
+  ultimaBusca = null;
+  resultado.dataset.cidade = "";
+  resultado.innerHTML = "";
+
+  const titulo = document.createElement("p");
+  titulo.className = "opcoes-titulo";
+  titulo.textContent = `Encontramos ${cidades.length} lugares para "${nome}". Qual deles?`;
+
+  const lista = document.createElement("ul");
+  lista.className = "opcoes";
+
+  cidades.forEach((cidade) => {
+    // admin2 costuma ser o município/condado; só mostra se for diferente do nome
+    const detalhe = [
+      cidade.admin2 && cidade.admin2 !== cidade.name ? cidade.admin2 : null,
+      cidade.admin1,
+      cidade.country,
+    ].filter(Boolean).join(", ");
+
+    const item = document.createElement("li");
+    const botaoOpcao = document.createElement("button");
+    botaoOpcao.type = "button";
+    botaoOpcao.innerHTML = `<strong></strong> <span></span>`;
+    botaoOpcao.querySelector("strong").textContent = cidade.name;
+    botaoOpcao.querySelector("span").textContent = detalhe;
+    botaoOpcao.addEventListener("click", () => exibirCidade(cidade));
+
+    item.appendChild(botaoOpcao);
+    lista.appendChild(item);
+  });
+
+  resultado.append(titulo, lista);
+}
+
 form.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   const nome = campo.value.trim();
@@ -146,12 +194,11 @@ form.addEventListener("submit", async (evento) => {
 
     if (cidades.length === 0) {
       mostrarMensagem(`Nenhuma cidade encontrada para "${nome}".`, "aviso");
-      return;
+    } else if (cidades.length === 1) {
+      await exibirCidade(cidades[0]);
+    } else {
+      mostrarOpcoes(nome, cidades);
     }
-
-    const cidade = cidades[0];
-    const clima = await buscarClimaAtual(cidade.latitude, cidade.longitude);
-    mostrarResultadoBusca(cidade, clima);
   } catch (erro) {
     console.error(erro);
     mostrarMensagem("Não foi possível carregar os dados. Verifique sua conexão e tente novamente.", "erro");
