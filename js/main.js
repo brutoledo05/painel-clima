@@ -1,8 +1,13 @@
 import { buscarCidades, buscarClimaAtual } from "./api.js";
+import { CIDADES_FAMOSAS } from "./cidades.js";
+import { listarFavoritos, ehFavorita, alternarFavorito, idCidade } from "./favoritos.js";
 
 const form = document.getElementById("form-busca");
 const campo = document.getElementById("campo-cidade");
+const botao = document.getElementById("botao-buscar");
 const resultado = document.getElementById("resultado");
+const secaoFavoritos = document.getElementById("favoritos");
+const secaoFamosas = document.getElementById("famosas");
 
 // Tradução do weather_code (padrão WMO) para texto e emoji
 const CODIGOS_CLIMA = {
@@ -33,41 +38,105 @@ function descreverClima(codigo) {
   return CODIGOS_CLIMA[codigo] ?? ["Condição desconhecida", "❓"];
 }
 
-function mostrarCard(cidade, clima) {
-  const [descricao, emoji] = descreverClima(clima.weather_code);
-  const local = [cidade.name, cidade.admin1, cidade.country].filter(Boolean).join(", ");
+function mostrarMensagem(texto, tipo = "info") {
+  resultado.innerHTML = `<p class="mensagem ${tipo}">${texto}</p>`;
+}
 
-  resultado.innerHTML = `
-    <article class="card">
-      <h2>${local}</h2>
+// Monta o HTML de um card. "clima" pode ser null se a busca daquela cidade falhou.
+function criarCard(cidade, clima) {
+  const local = [cidade.name, cidade.admin1, cidade.country].filter(Boolean).join(", ");
+  const favorita = ehFavorita(cidade);
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  let corpo;
+  if (clima) {
+    const [descricao, emoji] = descreverClima(clima.weather_code);
+    corpo = `
       <div class="card-emoji">${emoji}</div>
       <p class="card-temp">${Math.round(clima.temperature_2m)}°C</p>
       <p class="card-desc">${descricao}</p>
       <ul class="card-detalhes">
-        <li>💧 Umidade: ${clima.relative_humidity_2m}%</li>
-        <li>💨 Vento: ${clima.wind_speed_10m} km/h</li>
-      </ul>
-    </article>
+        <li>💧 ${clima.relative_humidity_2m}%</li>
+        <li>💨 ${clima.wind_speed_10m} km/h</li>
+      </ul>`;
+  } else {
+    corpo = `<p class="card-desc">Dados indisponíveis</p>`;
+  }
+
+  card.innerHTML = `
+    <button class="btn-favorito" title="${favorita ? "Remover dos favoritos" : "Adicionar aos favoritos"}">
+      ${favorita ? "⭐" : "☆"}
+    </button>
+    <h3>${local}</h3>
+    ${corpo}
   `;
+
+  card.querySelector(".btn-favorito").addEventListener("click", () => {
+    alternarFavorito(cidade);
+    renderizarFavoritos();
+    // atualiza também as outras seções para a estrela ficar coerente
+    renderizarFamosas();
+    if (resultado.dataset.cidade) atualizarEstrelaDoResultado();
+  });
+
+  return card;
 }
 
-const botao = document.getElementById("botao-buscar");
+// Busca o clima de várias cidades ao mesmo tempo
+async function carregarVarias(cidades, container) {
+  container.innerHTML = `<p class="mensagem info">⏳ Carregando...</p>`;
 
-function mostrarMensagem(texto, tipo = "info") {
-  resultado.innerHTML = `<p class="mensagem ${tipo}">${texto}</p>`;
+  const climas = await Promise.all(
+    cidades.map((c) =>
+      buscarClimaAtual(c.latitude, c.longitude).catch((erro) => {
+        console.error(`Falha em ${c.name}:`, erro);
+        return null; // uma cidade com erro não derruba as outras
+      })
+    )
+  );
+
+  container.innerHTML = "";
+  cidades.forEach((cidade, i) => container.appendChild(criarCard(cidade, climas[i])));
+}
+
+async function renderizarFavoritos() {
+  const favoritos = listarFavoritos();
+  if (favoritos.length === 0) {
+    secaoFavoritos.innerHTML = `<p class="mensagem info">Nenhum favorito ainda. Clique na ☆ de uma cidade.</p>`;
+    return;
+  }
+  await carregarVarias(favoritos, secaoFavoritos);
+}
+
+async function renderizarFamosas() {
+  await carregarVarias(CIDADES_FAMOSAS, secaoFamosas);
+}
+
+// Guarda a última cidade buscada para poder redesenhar o card dela
+let ultimaBusca = null;
+
+function mostrarResultadoBusca(cidade, clima) {
+  ultimaBusca = { cidade, clima };
+  resultado.dataset.cidade = idCidade(cidade);
+  resultado.innerHTML = "";
+  resultado.appendChild(criarCard(cidade, clima));
+}
+
+function atualizarEstrelaDoResultado() {
+  if (ultimaBusca) mostrarResultadoBusca(ultimaBusca.cidade, ultimaBusca.clima);
 }
 
 form.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   const nome = campo.value.trim();
 
-  // 1. Campo vazio
   if (!nome) {
     mostrarMensagem("Digite o nome de uma cidade.", "aviso");
     return;
   }
 
-  // 2. Carregando
   botao.disabled = true;
   botao.textContent = "Buscando...";
   mostrarMensagem("⏳ Buscando...", "info");
@@ -75,7 +144,6 @@ form.addEventListener("submit", async (evento) => {
   try {
     const cidades = await buscarCidades(nome);
 
-    // 3. Cidade não encontrada
     if (cidades.length === 0) {
       mostrarMensagem(`Nenhuma cidade encontrada para "${nome}".`, "aviso");
       return;
@@ -83,14 +151,16 @@ form.addEventListener("submit", async (evento) => {
 
     const cidade = cidades[0];
     const clima = await buscarClimaAtual(cidade.latitude, cidade.longitude);
-    mostrarCard(cidade, clima);
+    mostrarResultadoBusca(cidade, clima);
   } catch (erro) {
-    // 4. Erro de rede ou da API
     console.error(erro);
     mostrarMensagem("Não foi possível carregar os dados. Verifique sua conexão e tente novamente.", "erro");
   } finally {
-    // roda sempre, com sucesso ou erro
     botao.disabled = false;
     botao.textContent = "Buscar";
   }
 });
+
+// Ao abrir a página
+renderizarFavoritos();
+renderizarFamosas();

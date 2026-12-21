@@ -75,3 +75,33 @@ h1 { text-align: center; }
 .mensagem.erro  { background: #3d2024; color: #f5848f; }
 
 .busca button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ---- Etapa 5: grade, seções e favoritos ---- */
+.container { max-width: 960px; }
+.busca { max-width: 480px; margin-left: auto; margin-right: auto; }
+#resultado { max-width: 320px; margin: 0 auto 1rem; }
+
+.titulo-secao { margin: 2rem 0 1rem; font-size: 1.2rem; }
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card { position: relative; }
+.card h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 500; padding: 0 1.5rem; }
+.grade .card-emoji { font-size: 3rem; }
+.grade .card-temp { font-size: 2.2rem; }
+
+.btn-favorito {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: #f5d77a;
+}
+.btn-favorito:hover { transform: scale(1.2); }
