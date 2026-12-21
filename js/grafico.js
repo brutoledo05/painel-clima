@@ -1,4 +1,5 @@
 import { buscarHistorico } from "./api.js";
+import { converter, unidadeAtual } from "./unidade.js";
 
 const modal = document.getElementById("modal-grafico");
 const titulo = document.getElementById("grafico-titulo");
@@ -23,15 +24,15 @@ function desenhar(dados) {
       labels: dados.time.map(formatarData),
       datasets: [
         {
-          label: "Máxima (°C)",
-          data: dados.temperature_2m_max,
+          label: `Máxima (°${unidadeAtual()})`,
+          data: dados.temperature_2m_max.map(converter),
           borderColor: "#f5848f",
           backgroundColor: "#f5848f",
           tension: 0.3,
         },
         {
-          label: "Mínima (°C)",
-          data: dados.temperature_2m_min,
+          label: `Mínima (°${unidadeAtual()})`,
+          data: dados.temperature_2m_min.map(converter),
           borderColor: "#4f9cf9",
           backgroundColor: "#4f9cf9",
           tension: 0.3,

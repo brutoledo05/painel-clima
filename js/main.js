@@ -1,3 +1,4 @@
+import { formatarTemp, alternarUnidade, unidadeAtual } from "./unidade.js";
 import { abrirGrafico } from "./grafico.js";
 import { buscarCidades, buscarClimaAtual } from "./api.js";
 import { CIDADES_FAMOSAS } from "./cidades.js";
@@ -56,7 +57,7 @@ function criarCard(cidade, clima) {
     const [descricao, emoji] = descreverClima(clima.weather_code);
     corpo = `
       <div class="card-emoji">${emoji}</div>
-      <p class="card-temp">${Math.round(clima.temperature_2m)}°C</p>
+      <p class="card-temp">${formatarTemp(clima.temperature_2m)}</p>
       <p class="card-desc">${descricao}</p>
       <ul class="card-detalhes">
         <li>💧 ${clima.relative_humidity_2m}%</li>
@@ -217,3 +218,20 @@ form.addEventListener("submit", async (evento) => {
 // Ao abrir a página
 renderizarFavoritos();
 renderizarFamosas();
+
+// ---- Alternar °C / °F ----
+const botaoUnidade = document.getElementById("botao-unidade");
+
+function atualizarBotaoUnidade() {
+  botaoUnidade.textContent = unidadeAtual() === "C" ? "Mostrar em °F" : "Mostrar em °C";
+}
+
+botaoUnidade.addEventListener("click", () => {
+  alternarUnidade();
+  atualizarBotaoUnidade();
+  renderizarFavoritos();
+  renderizarFamosas();
+  atualizarEstrelaDoResultado();
+});
+
+atualizarBotaoUnidade();
