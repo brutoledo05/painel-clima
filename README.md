@@ -2,7 +2,7 @@
 
 Painel de clima que consome a API pública [Open-Meteo](https://open-meteo.com/): busca por qualquer cidade do mundo, cidades famosas, favoritos e histórico dos últimos 14 dias.
 
-🔗 **[Ver projeto no ar](COLE-AQUI-O-LINK-DO-GITHUB-PAGES)**
+🔗 **[Ver projeto no ar](https://brutoledo05.github.io/painel-clima/)**
 
 ![Prévia do painel](img/preview.png)
 
@@ -35,7 +35,7 @@ HTML, CSS e JavaScript puro (módulos ES), Chart.js e Open-Meteo (Geocoding e Fo
 Módulos ES não funcionam com `file://`, então use um servidor local:
 
 ```bash
-git clone COLE-AQUI-A-URL-DO-REPOSITORIO
+git clone https://github.com/brutoledo05/painel-clima
 cd painel-clima
 python3 -m http.server 8000
 ```
