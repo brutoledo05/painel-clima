@@ -27,7 +27,7 @@ HTML, CSS e JavaScript puro (módulos ES), Chart.js e Open-Meteo (Geocoding e Fo
 - **Camada de API isolada** (`js/api.js`): as chamadas `fetch` ficam separadas da interface.
 - **Tolerância a falhas**: cada requisição do `Promise.all` tem seu próprio `.catch`, então uma cidade com erro não derruba o painel inteiro.
 - **Histórico sem segunda API**: uso do parâmetro `past_days` da Forecast API.
-- **Segurança**: nomes vindos da API são inseridos com `textContent`, não como HTML.
+- **Segurança**: na lista de opções de cidades, os nomes vindos da API são inseridos com `textContent`, não como HTML.
 - **Módulos pequenos**: `favoritos.js`, `unidade.js` e `grafico.js` concentram uma responsabilidade cada.
 
 ## Como rodar localmente
@@ -48,6 +48,7 @@ Acesse `http://localhost:8000`.
 - Tema claro/escuro
 - Geolocalização do navegador
 - Testes automatizados para os módulos de API e favoritos
+- Usar `textContent` também nos cards e nas mensagens, hoje montados com `innerHTML`
 
 ## Créditos
 
